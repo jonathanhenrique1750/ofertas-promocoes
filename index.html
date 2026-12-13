@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ofertas Promoções</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f4f6;
+  color: #222;
+}
+header {
+  background: #172554;
+  color: white;
+  padding: 28px 16px;
+  text-align: center;
+}
+main {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 18px;
+}
+.painel {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+input, button {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin-top: 12px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+input { border: 1px solid #ccc; }
+button {
+  background: #facc15;
+  border: 0;
+  font-weight: bold;
+}
+.aviso {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.5;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>🔥 Ofertas Promoções</h1>
+<p>Encontre ofertas e economize!</p>
+</header>
+<main>
+<section class="painel">
+<h2>Painel de promoções</h2>
+<p>Primeira loja: Mercado Livre</p>
+<label for="busca">Pesquisar produto:</label>
+<input id="busca" placeholder="Ex.: celular, televisão, fone">
+<button onclick="pesquisar()">Pesquisar no Mercado Livre</button>
+<p class="aviso">Desconto mínimo planejado: 20%. Atualização planejada: a cada 30 minutos.</p>
+<p id="status">Aguardando sua pesquisa.</p>
+</section>
+</main>
+<script>
+function pesquisar() {
+  const termo = document.getElementById("busca").value.trim();
+  if (!termo) {
+    document.getElementById("status").textContent = "Digite o nome de um produto.";
+    return;
+  }
+  const url = "https://lista.mercadolivre.com.br/" + encodeURIComponent(termo);
+  window.open(url, "_blank");
+}
+</script>
+</body>
+</html>
