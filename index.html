@@ -1,80 +1,161 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10234a">
 <title>Ofertas Promoções</title>
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f4f6;
-  color: #222;
-}
-header {
-  background: #172554;
-  color: white;
-  padding: 28px 16px;
-  text-align: center;
-}
-main {
-  max-width: 650px;
-  margin: 25px auto;
-  padding: 18px;
-}
-.painel {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-}
-input, button {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 13px;
-  margin-top: 12px;
-  border-radius: 8px;
-  font-size: 16px;
-}
-input { border: 1px solid #ccc; }
-button {
-  background: #facc15;
-  border: 0;
-  font-weight: bold;
-}
-.aviso {
-  color: #666;
-  font-size: 14px;
-  line-height: 1.5;
-}
+:root{--navy:#10234a;--blue:#2457c5;--yellow:#ffd43b;--bg:#f3f5f9;--ink:#172033;--muted:#667085;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(135deg,#10234a,#214b9b);color:white;padding:24px 16px 28px;text-align:center}
+header h1{margin:0 0 8px;font-size:27px}header p{margin:0;color:#e4eaff}
+main{max-width:1050px;margin:20px auto;padding:0 14px}
+.panel{background:#fff;border-radius:16px;padding:17px;margin-bottom:16px;box-shadow:0 3px 14px #14264a12}
+h2{font-size:19px;margin:0 0 14px}
+label{display:block;font-size:13px;font-weight:bold;margin:10px 0 6px}
+input,select,button{font:inherit}
+input,select{width:100%;padding:12px;border:1px solid #cbd2df;border-radius:9px;background:white;color:var(--ink)}
+button{border:0;border-radius:9px;padding:12px 15px;font-weight:bold;cursor:pointer}
+.primary{background:var(--yellow);color:#202020;width:100%;margin-top:13px}
+.secondary{background:#e9eef9;color:#18346d}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+.status{padding:11px;border-radius:9px;background:#f1f5ff;color:#263e70;margin-top:12px;font-size:13px;line-height:1.5}
+#results{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.product{background:#fff;border-radius:14px;padding:12px;box-shadow:0 3px 14px #14264a12;display:flex;flex-direction:column;min-width:0}
+.product img{width:100%;height:170px;object-fit:contain;background:#fff;border-radius:9px}
+.product h3{font-size:14px;line-height:1.4;min-height:40px;margin:10px 0}
+.price{font-size:21px;font-weight:bold;margin:3px 0}
+.old{font-size:12px;color:#778; text-decoration:line-through}
+.discount{display:inline-block;background:#e1f6e9;color:#126b39;padding:5px 8px;border-radius:20px;font-size:12px;font-weight:bold;margin:6px 0}
+.product a{display:block;text-align:center;text-decoration:none;background:var(--blue);color:white;padding:10px;border-radius:8px;margin-top:auto}
+.share{background:#e5f6eb;color:#126b39;width:100%;margin-top:8px}
+.empty{background:#fff;border-radius:12px;padding:20px;color:var(--muted);grid-column:1/-1;line-height:1.5}
+footer{text-align:center;color:#778;font-size:12px;padding:25px 10px}
+@media(min-width:650px){.controls{grid-template-columns:2fr 1fr 1fr 1fr}.searchrow{display:grid;grid-template-columns:1fr 180px;gap:10px;align-items:end}.primary{margin:0}}
 </style>
 </head>
 <body>
-<header>
-<h1>🔥 Ofertas Promoções</h1>
-<p>Encontre ofertas e economize!</p>
-</header>
+<header><h1>🔥 Ofertas Promoções</h1><p>Encontre produtos, compare preços e compartilhe ofertas.</p></header>
 <main>
-<section class="painel">
-<h2>Painel de promoções</h2>
-<p>Primeira loja: Mercado Livre</p>
-<label for="busca">Pesquisar produto:</label>
-<input id="busca" placeholder="Ex.: celular, televisão, fone">
-<button onclick="pesquisar()">Pesquisar no Mercado Livre</button>
-<p class="aviso">Desconto mínimo planejado: 20%. Atualização planejada: a cada 30 minutos.</p>
-<p id="status">Aguardando sua pesquisa.</p>
+<section class="panel">
+<h2>Pesquisar ofertas</h2>
+<div class="searchrow">
+  <div><label for="query">O que você procura?</label><input id="query" placeholder="Ex.: televisão, celular, fone..." autocomplete="off"></div>
+  <button class="primary" id="searchBtn">Pesquisar ofertas</button>
+</div>
+<div class="controls">
+  <div><label for="minPrice">Preço mínimo (R$)</label><input id="minPrice" type="number" min="0" step="0.01" placeholder="Sem mínimo"></div>
+  <div><label for="maxPrice">Preço máximo (R$)</label><input id="maxPrice" type="number" min="0" step="0.01" placeholder="Sem máximo"></div>
+  <div><label for="minDiscount">Desconto mínimo (%)</label><input id="minDiscount" type="number" min="0" max="99" value="20"></div>
+  <div><label for="sort">Ordenar por</label><select id="sort"><option value="relevance">Mais relevantes</option><option value="price_asc">Menor preço</option><option value="price_desc">Maior preço</option></select></div>
+</div>
+<div class="status" id="status">Digite um produto e toque em “Pesquisar ofertas”. A busca considera todas as categorias do Mercado Livre.</div>
+<p class="small">Atualização automática: a cada 30 minutos enquanto esta página estiver aberta, depois que você fizer uma pesquisa. O navegador pode suspender atualizações em segundo plano.</p>
+</section>
+<section class="panel">
+<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
+<h2 style="margin:0">Resultados</h2><button class="secondary" id="shareAll" disabled>Compartilhar ofertas</button>
+</div>
+<div id="results" style="margin-top:14px"><div class="empty">Suas ofertas aparecerão aqui.</div></div>
+</section>
+<section class="panel">
+<h2>Compartilhar no WhatsApp</h2>
+<p class="small">O botão de compartilhar prepara uma mensagem e abre as opções de compartilhamento do iPhone. Para publicar em um Canal, escolha o seu canal manualmente no WhatsApp. Esta página ainda não publica diretamente no canal.</p>
 </section>
 </main>
+<footer>Ofertas Promoções • Os preços e a disponibilidade podem mudar no site da loja. Confira antes de comprar.</footer>
 <script>
-function pesquisar() {
-  const termo = document.getElementById("busca").value.trim();
-  if (!termo) {
-    document.getElementById("status").textContent = "Digite o nome de um produto.";
-    return;
-  }
-  const url = "https://lista.mercadolivre.com.br/" + encodeURIComponent(termo);
-  window.open(url, "_blank");
+const $ = id => document.getElementById(id);
+let lastQuery = "";
+let currentItems = [];
+let refreshTimer = null;
+
+function money(v){return Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
+function safeText(v){return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function status(msg){$("status").textContent=msg;}
+
+function getDiscount(item){
+  const old=Number(item.original_price);
+  const now=Number(item.price);
+  if(old>now && old>0) return Math.round((1-now/old)*100);
+  return null;
 }
+function filters(items){
+  const min=Number($("minPrice").value)||0;
+  const max=Number($("maxPrice").value)||Infinity;
+  const disc=Math.max(0,Number($("minDiscount").value)||0);
+  return items.filter(item=>{
+    const price=Number(item.price)||0;
+    const d=getDiscount(item);
+    return price>=min && price<=max && (disc===0 || (d!==null && d>=disc));
+  });
+}
+function render(items){
+  const area=$("results");
+  if(!items.length){
+    area.innerHTML='<div class="empty">Nenhum produto corresponde aos filtros. Tente reduzir o desconto mínimo ou ajustar os preços. Produtos sem preço original confirmado não entram no filtro de desconto.</div>';
+    $("shareAll").disabled=true;return;
+  }
+  area.innerHTML=items.map((p,i)=>{
+    const d=getDiscount(p);
+    const img=p.thumbnail ? p.thumbnail.replace(/^http:/,"https:") : "";
+    return `<article class="product">
+      <img src="${safeText(img)}" alt="" loading="lazy" onerror="this.style.display='none'">
+      <h3>${safeText(p.title)}</h3>
+      ${d!==null?`<span class="discount">${d}% de desconto informado</span>`:'<span class="small">Desconto não confirmado</span>'}
+      <div class="price">${money(p.price)}</div>
+      ${p.original_price?`<div class="old">${money(p.original_price)}</div>`:""}
+      <a href="${safeText(p.permalink)}" target="_blank" rel="noopener">Ver no Mercado Livre</a>
+      <button class="share" data-share="${i}">Compartilhar esta oferta</button>
+    </article>`;
+  }).join("");
+  $("shareAll").disabled=false;
+  area.querySelectorAll("[data-share]").forEach(btn=>btn.addEventListener("click",()=>shareItems([items[Number(btn.dataset.share)]])));
+}
+async function searchProducts(automatic=false){
+  const q=$("query").value.trim();
+  if(!q){status("Digite o nome de um produto antes de pesquisar.");return;}
+  lastQuery=q;
+  if(!automatic) status("Buscando produtos no Mercado Livre...");
+  $("searchBtn").disabled=true;
+  try{
+    const params=new URLSearchParams({q,limit:"50"});
+    const sort=$("sort").value;
+    if(sort!=="relevance") params.set("sort",sort);
+    const url="https://api.mercadolibre.com/sites/MLB/search?"+params.toString();
+    const response=await fetch(url,{headers:{"Accept":"application/json"}});
+    if(!response.ok){
+      if(response.status===403) throw new Error("O Mercado Livre bloqueou esta consulta pela API pública (erro 403). A integração precisará de uma aplicação/API autorizada; o site não consegue contornar essa restrição.");
+      throw new Error("A API do Mercado Livre respondeu com erro "+response.status+".");
+    }
+    const data=await response.json();
+    currentItems=filters(data.results||[]);
+    render(currentItems);
+    status(`${currentItems.length} produto(s) após os filtros. Busca feita em ${new Date().toLocaleTimeString("pt-BR")}.`);
+    if(!refreshTimer) refreshTimer=setInterval(()=>{if(lastQuery)searchProducts(true);},30*60*1000);
+  }catch(err){
+    status(err.message+" Você ainda pode abrir a busca no site do Mercado Livre.");
+    $("results").innerHTML=`<div class="empty">${safeText(err.message)}<br><br><a href="https://lista.mercadolivre.com.br/${encodeURIComponent(q)}" target="_blank" rel="noopener">Abrir esta pesquisa no Mercado Livre</a></div>`;
+    $("shareAll").disabled=true;
+  }finally{$("searchBtn").disabled=false;}
+}
+function shareItems(items){
+  const text=items.map(p=>{
+    const d=getDiscount(p);
+    return `🔥 ${p.title}\nPreço: ${money(p.price)}${d!==null?`\nDesconto informado: ${d}%`:""}\n${p.permalink}`;
+  }).join("\n\n");
+  if(navigator.share){navigator.share({title:"Ofertas Promoções",text}).catch(()=>{});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>status("Ofertas copiadas. Abra o WhatsApp e cole no seu canal."));}
+  else status("Seu navegador não permite compartilhar automaticamente. Abra o link de cada produto.");
+}
+$("searchBtn").addEventListener("click",()=>searchProducts(false));
+$("query").addEventListener("keydown",e=>{if(e.key==="Enter")searchProducts(false);});
+$("shareAll").addEventListener("click",()=>shareItems(currentItems));
+["minPrice","maxPrice","minDiscount"].forEach(id=>$(id).addEventListener("change",()=>{if(lastQuery&&currentItems.length){currentItems=filters(currentItems);render(currentItems);}}));
+$("sort").addEventListener("change",()=>{if(lastQuery)searchProducts(false);});
 </script>
 </body>
 </html>
+
